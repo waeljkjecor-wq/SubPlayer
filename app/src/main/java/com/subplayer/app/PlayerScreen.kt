@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -257,7 +258,13 @@ fun SubtitleView(
     }
 
     Box(modifier.clipToBounds().onSizeChanged { boxH = it.height }) {
-        Column(Modifier.fillMaxWidth().graphicsLayer { translationY = offsetY }) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                // يسمح للعمود بأن يكون أطول من الشاشة حتى تُرسم كل الأسطر
+                .wrapContentHeight(align = Alignment.Top, unbounded = true)
+                .graphicsLayer { translationY = offsetY }
+        ) {
             cues.forEachIndexed { i, cue ->
                 val on = i == active
                 val scale by animateFloatAsState(if (on) 1.1f else 1f, tween(350), label = "s")
