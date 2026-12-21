@@ -34,9 +34,9 @@ val Highlight = Color(0xFFFFD54F)
 val Muted = Color(0xFF8A8A8A)
 val DoneGreen = Color(0xFF2E7D32)
 
+// الخط المستخدم في النص: Ketabona D (العريض يُولَّد تلقائياً)
 val Amiri = FontFamily(
-    Font(R.font.amiri_regular, FontWeight.Normal),
-    Font(R.font.amiri_bold, FontWeight.Bold)
+    Font(R.font.ketabona, FontWeight.Normal)
 )
 
 @Composable
